@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Dental & Laser</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+    <div class="container">
+
+        <div class="logo">
+            Pure <span>Dental & Laser</span>
+        </div>
+
+        <div class="menu-toggle" id="menuToggle">☰</div>
+
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="about.html">من نحن</a></li>
+
+                <!-- خدمات الأسنان -->
+                <li class="dropdown">
+                    <a href="#">خدمات الأسنان</a>
+                    <ul class="dropdown-menu">
+
+                        <li><a href="#" onclick="showProcedure(
+                            'تنظيف الأسنان',
+                            'إزالة الترسبات وتلميع الأسنان للحصول على ابتسامة صحية.',
+                            'images/cleaning.jpg'
+                        )">تنظيف الأسنان</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'تبييض الأسنان',
+                            'جلسة تبييض احترافية للحصول على أسنان أكثر إشراقاً.',
+                            'images/whitening.jpg'
+                        )">تبييض الأسنان</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'تقويم الأسنان',
+                            'علاج اعوجاج الأسنان وتحسين الابتسامة.',
+                            'images/braces.jpg'
+                        )">تقويم الأسنان</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'حشوات الأسنان',
+                            'علاج التسوس باستخدام حشوات تجميلية مطابقة للون السن.',
+                            'images/filling.jpg'
+                        )">حشوات</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'ابتسامة هوليود',
+                            'قشور تجميلية للحصول على ابتسامة مثالية.',
+                            'images/holywood.jpg'
+                        )">ابتسامة هوليود</a></li>
+
+                    </ul>
+                </li>
+
+                <!-- خدمات الليزر -->
+                <li class="dropdown">
+                    <a href="#">خدمات الليزر</a>
+                    <ul class="dropdown-menu">
+
+                        <li><a href="#" onclick="showProcedure(
+                            'إزالة الشعر بالليزر',
+                            'جلسات فعالة لإزالة الشعر بدون ألم.',
+                            'images/laser.jpg'
+                        )">إزالة الشعر بالليزر</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'توريد الشفاه',
+                            'جلسة ليزر لتوريد وتفتيح الشفاه.',
+                            'images/lipblush.jpg'
+                        )">توريد الشفاه</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'تفتيح المناطق',
+                            'تفتيح المناطق الداكنة باستخدام الليزر.',
+                            'images/brightening.jpg'
+                        )">تفتيح المناطق</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'علاج البشرة',
+                            'جلسات ليزر لتحسين نضارة البشرة.',
+                            'images/skincare.jpg'
+                        )">علاج البشرة</a></li>
+
+                        <li><a href="#" onclick="showProcedure(
+                            'ليزر تجميلي',
+                            'علاجات تجميلية متنوعة باستخدام الليزر.',
+                            'images/fractional.jpg'
+                        )">ليزر تجميلي</a></li>
+
+                    </ul>
+                </li>
+
+                <li><a href="doctors.html">الأطباء</a></li>
+                <li><a href="#">اسأل المساعد الطبي</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-buttons">
+            <a href="index-en.html" class="lang-btn"><span>🌐</span> EN</a>
+
+            <button id="darkToggle" class="dark-btn">
+                <span class="icon">🌙</span>
+            </button>
+
+            <a href="#" class="book-btn">احجز موعدك الآن</a>
+        </div>
+
+    </div>
+</header>
+
+<!-- نافذة عرض الإجراء -->
+<div class="procedure-popup" id="procedurePopup">
+    <div class="procedure-content">
+
+        <span class="close-procedure" id="closeProcedure">&times;</span>
+
+        <h2 id="procedureTitle">اسم الإجراء</h2>
+
+        <img id="procedureImage" src="" alt="Procedure Image">
+
+        <p id="procedureDesc">شرح بسيط عن الإجراء يوضع هنا.</p>
+
+        <a href="#" class="procedure-book-btn">احجز الآن</a>
+
+    </div>
+</div>
+
+
+    <!-- =======================
+         البانر
+    ======================== -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+
+            <div class="hero-text">
+                <h1>ابتسامتك… مسؤوليتنا</h1>
+                <p>مركز متخصص في طب الأسنان والليزر بأحدث التقنيات العالمية</p>
+
+                <a href="#" class="hero-btn">احجز موعدك الآن</a>
+            </div>
+
+            <div class="hero-image">
+                <img src="doctors.png" alt="Doctor">
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =======================
+        الفوتر
+    ======================== -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div class="footer-col">
+                <h3>Pure Dental & Laser</h3>
+                <p>مركز متخصص في طب الأسنان والليزر بأحدث التقنيات.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>روابط مهمة</h4>
+                <ul>
+                    <li><a href="#">الرئيسية</a></li>
+                    <li><a href="#">من نحن</a></li>
+                    <li><a href="#">الأطباء</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>خدماتنا</h4>
+                <ul>
+                    <li><a href="#">خدمات الأسنان</a></li>
+                    <li><a href="#">خدمات الليزر</a></li>
+                    <li><a href="#">الحجز</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>تواصل معنا</h4>
+                <p>📞 099999999</p>
+                <p>📍 دمشق - سوريا</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Pure Dental & Laser — جميع الحقوق محفوظة
+        </div>
+    </footer>
+
+
+    <!-- =======================
+        نافذة الحجز المنبثقة
+    ======================== -->
+    <div class="booking-popup" id="bookingPopup">
+        <div class="popup-content">
+
+            <span class="close-popup" id="closePopup">&times;</span>
+
+            <!-- دائرة التحميل -->
+            <div class="loading" id="loadingSpinner">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- رسالة النجاح -->
+            <div class="success-message" id="successMessage">
+                <div class="success-box">
+                    <span class="success-icon">✔</span>
+                    <h3>تم إرسال طلبك بنجاح</h3>
+                    <p>سيتم التواصل معك قريبًا لتأكيد الموعد</p>
+                </div>
+            </div>
+
+            <!-- فورم الحجز -->
+            <form class="popup-form">
+
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" required>
+                </div>
+
+                <div class="form-group">
+                    <label>الخدمة</label>
+                    <select required>
+                        <option value="">اختر الخدمة</option>
+                        <option>تنظيف الأسنان</option>
+                        <option>تبييض الأسنان</option>
+                        <option>تقويم الأسنان</option>
+                        <option>ابتسامة هوليود</option>
+                        <option>إزالة الشعر بالليزر</option>
+                        <option>توريد الشفاه</option>
+                        <option>تفتيح المناطق</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>اليوم</label>
+                    <input type="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>الوقت</label>
+                    <input type="time" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>ملاحظات</label>
+                    <textarea></textarea>
+                </div>
+
+                <button type="submit" class="popup-btn">إرسال الطلب</button>
+
+            </form>
+
+        </div>
+    </div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
